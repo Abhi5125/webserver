@@ -1,0 +1,33 @@
+steps:
+- name: 'gcr.io/cloud-builders/docker'
+  entrypoint: 'bash'
+  args:
+  - '-c'
+  - |
+    docker pull gcr.io/$PROJECT_ID/bayareabeavers:base || exit 0
+- name: 'gcr.io/cloud-builders/docker'
+  args: [
+    'build',
+    '-f', 'docker/base.Dockerfile',
+    '-t', 'bayareabeavers:base',
+    '-t', 'gcr.io/$PROJECT_ID/bayareabeavers:base',
+    '--cache-from', 'gcr.io/$PROJECT_ID/bayareabeavers:base',
+    '.'
+  ]
+- name: 'gcr.io/cloud-builders/docker'
+  args: ['push', 'gcr.io/$PROJECT_ID/bayareabeavers:base']
+- name: 'gcr.io/cloud-builders/docker'
+  args: [
+    'build',
+    '-f', 'Dockerfile',
+    '-t', 'gcr.io/$PROJECT_ID/bayareabeavers:latest',
+    '.'
+  ]
+- name: 'gcr.io/cloud-builders/docker'
+  args: [
+    'build',
+    '-f', 'docker/coverage.Dockerfile',
+    '-t', 'gcr.io/$PROJECT_ID/bayareabeavers:coverage',
+    '.'
+  ]
+images: ['gcr.io/$PROJECT_ID/bayareabeavers:base', 'gcr.io/$PROJECT_ID/bayareabeavers:latest', 'gcr.io/$PROJECT_ID/bayareabeavers:coverage']
