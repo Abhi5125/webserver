@@ -36,6 +36,11 @@ CrudHandler::handle_request(const HttpRequest &req) {
   BOOST_LOG_TRIVIAL(info) << "CrudHandler received request: " << req.method
                           << " " << req.path;
 
+  if (!req.authenticated_user.empty()) {
+    BOOST_LOG_TRIVIAL(info)
+        << "CRUD operation by user: " << req.authenticated_user;
+  }
+
   std::string entity, id;
   if (!parse_path(req.path, entity, id)) {
     BOOST_LOG_TRIVIAL(error) << "Invalid path format: " << req.path;

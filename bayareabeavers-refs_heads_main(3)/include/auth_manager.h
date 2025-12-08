@@ -2,10 +2,10 @@
 #define AUTH_MANAGER_H_
 
 #include "request_handler.h" // For HttpRequest
+#include <mutex>
 #include <string>
 #include <unordered_map>
 #include <unordered_set>
-#include <mutex>
 
 class AuthManager {
 public:

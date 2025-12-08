@@ -144,7 +144,8 @@ test(
 test(
     "GET /oauth should redirect to Google Auth URL",
     f"curl -i http://localhost:{port}/oauth",
-    "HTTP/1.1 302 Found\r\nContent-Length: 0\r\nLocation: https://accounts.google.com/o/oauth2/v2/auth?client_id=dummy_client_id&redirect_uri=http%3A%2F%2Flocalhost%3A8080%2Foauth&response_type=code&scope=email%20profile&access_type=online")
+    "HTTP/1.1 302 Found\r\nContent-Length: 0\r\nLocation: https://accounts.google.com/o/oauth2/v2/auth?client_id=dummy_client_id&redirect_uri=http%3A%2F%2Flocalhost%3A8080%2Foauth&response_type=code&scope=email%20profile&access_type=online"
+)
 test("GET /oauth?code=dummy_code should trigger token exchange (expect 500)",
      f"curl -i http://localhost:{port}/oauth?code=dummy_code",
      "HTTP/1.1 500 Internal Server Error")

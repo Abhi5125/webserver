@@ -7,6 +7,7 @@
 #include "oauth_handler.h"
 #include "sleep_request_handler.h"
 #include "static_request_handler.h"
+#include "user_info_handler.h"
 #include <string>
 
 // Finds the server block and returns its child config, or the top config if no
@@ -134,6 +135,8 @@ ServerConfig parse_config(const NginxConfig &config) {
           sc.handlers[prefix] = std::make_shared<OAuthHandlerFactory>(
               prefix, client_id, client_secret, redirect_uri);
         }
+      } else if (handler_type == "UserInfoHandler") {
+        sc.handlers[prefix] = std::make_shared<UserInfoHandlerFactory>(prefix);
       }
     } else if (tokens.size() == 1 && tokens[0] == "auth" &&
                stmt->child_block_) {

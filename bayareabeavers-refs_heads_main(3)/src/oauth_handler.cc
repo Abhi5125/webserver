@@ -80,7 +80,8 @@ OAuthHandler::handle_request(const HttpRequest &req) {
   if (path_only == prefix_ && req.path.find("code=") == std::string::npos) {
     std::string auth_url = "https://accounts.google.com/o/oauth2/v2/auth";
     auth_url += "?client_id=" + client_id_;
-    auth_url += "&redirect_uri=" + url_encode(redirect_uri_); // URL-encode redirect_uri
+    auth_url +=
+        "&redirect_uri=" + url_encode(redirect_uri_); // URL-encode redirect_uri
     auth_url += "&response_type=code";
     auth_url += "&scope=email%20profile";
     auth_url += "&access_type=online";
@@ -120,9 +121,11 @@ OAuthHandler::handle_request(const HttpRequest &req) {
         std::string token = generate_token();
         if (auth_manager_) {
           auth_manager_->add_session(token, email);
-          resp->headers["Set-Cookie"] = "session_id=" + token + "; Path=/; HttpOnly";
+          resp->headers["Set-Cookie"] =
+              "session_id=" + token + "; Path=/; HttpOnly";
         } else {
-            BOOST_LOG_TRIVIAL(warning) << "AuthManager not set in OAuthHandler, session not created.";
+          BOOST_LOG_TRIVIAL(warning)
+              << "AuthManager not set in OAuthHandler, session not created.";
         }
 
         resp->status = 200;

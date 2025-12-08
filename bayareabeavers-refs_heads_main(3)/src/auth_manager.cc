@@ -48,7 +48,8 @@ AuthManager::AuthManager(
     : protected_paths_(std::move(protected_paths)),
       user_credentials_(std::move(user_credentials)) {}
 
-void AuthManager::add_session(const std::string &token, const std::string &username) {
+void AuthManager::add_session(const std::string &token,
+                              const std::string &username) {
   std::lock_guard<std::mutex> lock(sessions_mutex_);
   sessions_[token] = username;
 }

@@ -50,12 +50,20 @@ add_library(
   src/crud_handler.cc
   src/sleep_request_handler.cc
   src/auth_manager.cc
-  src/oauth_handler.cc)
+  src/oauth_handler.cc
+  src/user_info_handler.cc)
 target_include_directories(
   webserver_lib PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 target_link_libraries(
-  webserver_lib PUBLIC config_parser_lib Boost::log_setup Boost::log
-                       Boost::system Boost::thread OpenSSL::SSL OpenSSL::Crypto CURL::libcurl)
+  webserver_lib
+  PUBLIC config_parser_lib
+         Boost::log_setup
+         Boost::log
+         Boost::system
+         Boost::thread
+         OpenSSL::SSL
+         OpenSSL::Crypto
+         CURL::libcurl)
 
 add_executable(webserver src/server_main.cc src/logger.cc)
 target_link_libraries(webserver PRIVATE webserver_lib Boost::log_setup

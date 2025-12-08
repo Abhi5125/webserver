@@ -8,6 +8,11 @@ std::unique_ptr<HttpResponse>
 StaticHandler::handle_request(const HttpRequest &req) {
   auto res = std::make_unique<HttpResponse>();
 
+  if (!req.authenticated_user.empty()) {
+    BOOST_LOG_TRIVIAL(debug)
+        << "Serving static file to user: " << req.authenticated_user;
+  }
+
   if (req.method != "GET") {
     res->status = 405;
     res->headers["Content-Type"] = "text/plain";
